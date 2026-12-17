@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}</style>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Cours Particuliers avec Jérémy</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap">
@@ -196,6 +191,31 @@ details.stu { border: 1.5px solid var(--line); border-radius: 14px; padding: 10p
 .chart .s0 { stroke: var(--fg); } .chart .s1 { stroke: var(--comp); }
 .chart text.s0t { fill: var(--fg); font-weight: 600; } .chart text.s1t { fill: var(--comp); font-weight: 600; }
 details.stu summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.prog.sm { gap: 4px; } .prog.sm i { width: 10px; height: 10px; }
+.co { background: var(--surface); border: 2.5px solid var(--line); border-radius: 18px; overflow: hidden; }
+.co-h { margin: 0; padding: 12px 16px; font-size: 1.3rem; line-height: 1.3; color: #fff; font-weight: 700; }
+.co-b { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 14px; line-height: 1.8; }
+.co-b p { margin: 0; }
+.co-lbl { font-size: .9rem; font-weight: 600; color: var(--muted); margin: 0; }
+.co-def { background: var(--bg); border-left: 6px solid var(--fg); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; font-size: 1.08rem; }
+.co-tip { background: var(--conc-t); border-radius: 12px; padding: 12px 14px; }
+.co-warn { border: 2.5px solid var(--comp); border-radius: 12px; padding: 12px 14px; }
+.co-ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.kw { font-weight: 700; background: var(--conc-t); border-radius: 6px; padding: 0 5px; }
+.fx { background: var(--bg); border: 2.5px solid var(--fg); border-radius: 16px; padding: 14px 10px; text-align: center; font-size: 1.5rem; font-weight: 700; line-height: 1.7; display: flex; flex-direction: column; gap: 6px; }
+.fx small { font-size: .9rem; font-weight: 400; color: var(--muted); line-height: 1.6; }
+.tk { display: inline-block; min-width: 1.5rem; padding: 0 8px; border-radius: 10px; color: #fff; line-height: 1.5; text-align: center; }
+.tk-f { background: var(--dec); } .tk-T { background: var(--comp); } .tk-l { background: var(--ded); } .tk-v { background: var(--exp); }
+.co-spec { display: flex; flex-direction: column; gap: 8px; }
+.sp { display: flex; align-items: center; gap: 12px; }
+.sp-c { flex: 0 0 7.5rem; text-align: center; font-weight: 700; border-radius: 10px; padding: 6px 8px; border: 1.5px solid var(--line); }
+.sp-r { flex: 1; min-width: 0; }
+.ty { border-left: 8px solid; border-radius: 12px; background: var(--bg); padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.cnav { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }
+.btn[disabled] { opacity: .35; cursor: default; }
+sub, sup { line-height: 0; }
+.chart text.big { font-size: 16px; font-weight: 700; }
+@media (max-width: 420px) { .sp-c { flex-basis: 6.5rem; } .fx { font-size: 1.3rem; } }
 </style>
 
 <div class="wrap">
@@ -470,7 +490,7 @@ function chip(k) { return '<span class="chip ' + V[k].c + '">' + V[k].n + "</spa
 var GAMES = [];
 function registerGame(g) { GAMES = GAMES.filter(function (x) { return x.id !== g.id; }); GAMES.push(g); if (typeof render === "function" && S && S.view === "home") render(); }
 function gameById(id) { return GAMES.filter(function (g) { return g.id === id; })[0]; }
-function gameSecName(g) { var id = g.sec || "methodo", nm = id; SECTIONS.forEach(function (sj) { sj.subs.forEach(function (x) { if (x.id === id) nm = x.name; }); }); return nm; }
+function gameSecName(g) { var id = g.sec || "methodo", nm = id; SECTIONS.forEach(function (sj) { sj.subs.forEach(function (x) { if (x.id === id) nm = x.name; (x.hub || []).forEach(function (c) { if (c.id === id) nm = x.name + " · " + c.name; }); }); }); return nm; }
 function gameName(id) { var g = gameById(id); return g ? g.name : id; }
 
 /* ---------- Suivi des connexions ----------
@@ -589,20 +609,25 @@ var SECTIONS = [
   { id: "pc", name: "Physique-chimie", desc: "Physique-chimie pour la santé", subs: [
     { id: "prevenir", name: "Prévenir et sécuriser", desc: "Acides et bases, produits ménagers, risques électriques, sécurité routière" },
     { id: "analyser", name: "Analyser et diagnostiquer", desc: "Son et audition, vision, pression sanguine, molécules du vivant" },
-    { id: "choisir", name: "Faire des choix responsables", desc: "Énergie et alimentation, biomolécules, eau et ressources" }
+    { id: "choisir", name: "Faire des choix responsables", desc: "Énergie et alimentation, biomolécules, eau et ressources" },
+    { id: "ondes", name: "Ondes", desc: "Onde, période, fréquence, longueur d’onde, spectre visible, loi de Wien", lead: "Commence par le cours, puis entraîne-toi avec les mini-jeux.", hub: [
+      { id: "ondes-cours", kind: "cours", name: "Cours", par: "ondes" },
+      { id: "ondes-jeux", name: "Mini-jeux", desc: "Je m’entraîne", par: "ondes" }
+    ] }
   ] }
 ];
 function gameSec(g) { return g.sec || "methodo"; }
 function gamesOf(id) { return visibleGames().filter(function (g) { return gameSec(g) === id; }); }
 function nGames(n) { return n + (n > 1 ? " jeux" : " jeu"); }
 function sectionOf(id) { return SECTIONS.filter(function (x) { return x.id === id; })[0]; }
-function subOf(sj, id) { return sj ? sj.subs.filter(function (x) { return x.id === id; })[0] : null; }
+function subOf(sj, id) { if (!sj) return null; var r = null; sj.subs.forEach(function (x) { if (x.id === id) r = x; (x.hub || []).forEach(function (c) { if (c.id === id) r = c; }); }); return r; }
+function hubGames(x) { return x.hub.reduce(function (t, c) { return t + gamesOf(c.id).length; }, 0); }
 function viewHome() {
   var h = "", any = false;
   if (store.tmode) h += '<button class="btn ghost full" data-act="tdash">← Retour à l’espace enseignant</button>';
   h += "<h1>" + (store.name ? "Salut " + esc(store.name) + " !" : "Cours Particuliers avec Jérémy") + "</h1><p class=\"lead\">Choisis une matière. Aucun chrono : tu prends ton temps.</p><div class=\"stack\">";
   SECTIONS.forEach(function (sj) {
-    var n = sj.subs.reduce(function (t, x) { return t + gamesOf(x.id).length; }, 0); any = true;
+    var n = sj.subs.reduce(function (t, x) { return t + (x.hub ? hubGames(x) : gamesOf(x.id).length); }, 0); any = true;
     if (!n) { h += '<div class="mode soon" aria-disabled="true"><div><b>' + esc(sj.name) + "</b><span>" + esc(sj.desc) + '</span></div><em class="badge">Bientôt</em></div>'; return; }
     h += '<button class="mode" data-act="subj" data-s="' + esc(sj.id) + '"><div><b>' + esc(sj.name) + "</b><span>" + esc(sj.desc) + " · " + nGames(n) + '</span></div><i class="go">›</i></button>';
   });
@@ -619,15 +644,26 @@ function viewSubj() {
   var sj = sectionOf(S.subj); if (!sj) { S.view = "home"; return viewHome(); }
   var h = '<button class="btn ghost full" data-act="up">← Les matières</button><h1>' + esc(sj.name) + '</h1><p class="lead">Choisis une partie.</p><div class="stack">';
   sj.subs.forEach(function (x) {
-    var n = gamesOf(x.id).length;
+    var n = x.hub ? 1 + hubGames(x) : gamesOf(x.id).length;
     if (!n) { h += '<div class="mode soon" aria-disabled="true"><div><b>' + esc(x.name) + "</b><span>" + esc(x.desc) + '</span></div><em class="badge">Bientôt</em></div>'; return; }
-    h += '<button class="mode" data-act="sec" data-s="' + esc(x.id) + '"><div><b>' + esc(x.name) + "</b><span>" + esc(x.desc) + " · " + nGames(n) + '</span></div><i class="go">›</i></button>';
+    h += '<button class="mode" data-act="sec" data-s="' + esc(x.id) + '"><div><b>' + esc(x.name) + "</b><span>" + esc(x.desc) + " · " + (x.hub ? "Cours + " + nGames(n - 1) : nGames(n)) + '</span></div><i class="go">›</i></button>';
   });
   return h + "</div>";
 }
 function viewSec() {
   var sj = sectionOf(S.subj), x = subOf(sj, S.sec); if (!x) { S.view = "home"; return viewHome(); }
-  var h = '<button class="btn ghost full" data-act="up">← ' + esc(sj.name) + "</button><h1>" + esc(x.name) + '</h1><p class="lead">Chaque série est courte : 4 à 6 questions.</p><div class="stack">';
+  var par = x.par ? subOf(sj, x.par) : null;
+  var h = '<button class="btn ghost full" data-act="up">← ' + esc(par ? par.name : sj.name) + "</button><h1>" + esc(x.name) + "</h1>";
+  if (x.hub) {
+    h += '<p class="lead">' + esc(x.lead || "Choisis.") + '</p><div class="stack">';
+    x.hub.forEach(function (c) {
+      if (c.kind === "cours") { h += '<button class="mode" data-act="cours"><div><b>' + esc(c.name) + "</b><span>" + ONDES_COURS.length + ' étapes courtes, avec le bouton Écouter</span></div><i class="go">›</i></button>'; return; }
+      var gn = gamesOf(c.id).length;
+      h += gn ? '<button class="mode" data-act="sec" data-s="' + esc(c.id) + '"><div><b>' + esc(c.name) + "</b><span>" + esc(c.desc) + " · " + nGames(gn) + '</span></div><i class="go">›</i></button>' : '<div class="mode soon" aria-disabled="true"><div><b>' + esc(c.name) + "</b><span>" + esc(c.desc) + '</span></div><em class="badge">Bientôt</em></div>';
+    });
+    return h + "</div>";
+  }
+  h += '<p class="lead">Chaque série est courte : 4 à 6 questions.</p><div class="stack">';
   gamesOf(x.id).forEach(function (g) {
     h += '<button class="mode" data-act="start" data-game="' + esc(g.id) + '"><div><b>' + esc(g.name) + "</b><span>" + esc(g.desc) + "</span></div>" + stars(store.best[g.id] || 0) + "</button>";
   });
@@ -940,6 +976,7 @@ function render() {
   if (S.view === "home") h = viewHome();
   else if (S.view === "subj") h = viewSubj();
   else if (S.view === "sec") h = viewSec();
+  else if (S.view === "cours") h = viewCours();
   else if (S.view === "teacher") h = viewTeacher();
   else if (S.view === "tlogin") h = viewTLogin();
   else if (S.view === "terr") h = viewTErr();
@@ -1024,7 +1061,11 @@ document.addEventListener("click", function (e) {
   if (a === "back") { stopUsage(); S.view = (S.prev === "custom" ? "home" : S.prev) || "home"; render(); return; }
   if (a === "subj") { S.subj = b.getAttribute("data-s"); S.sec = null; S.view = "subj"; render(); return; }
   if (a === "sec") { S.sec = b.getAttribute("data-s"); S.view = "sec"; render(); return; }
-  if (a === "up") { if (S.view === "sec") { S.sec = null; S.view = "subj"; } else { S.subj = null; S.view = "home"; } render(); return; }
+  if (a === "cours") { S.cstep = 0; S.view = "cours"; render(); return; }
+  if (a === "cnext") { S.cstep = Math.min((S.cstep || 0) + 1, ONDES_COURS.length - 1); render(); return; }
+  if (a === "cprev") { S.cstep = Math.max((S.cstep || 0) - 1, 0); render(); return; }
+  if (a === "cfirst") { S.cstep = 0; render(); return; }
+  if (a === "up") { if (S.view === "sec") { var ux = subOf(sectionOf(S.subj), S.sec); if (ux && ux.par) S.sec = ux.par; else { S.sec = null; S.view = "subj"; } } else if (S.view === "cours") S.view = "sec"; else { S.subj = null; S.view = "home"; } render(); return; }
   if (a === "home") { stopUsage(); if ((S.view === "play" || S.view === "end") && S.subj && S.sec) S.view = "sec"; else { S.view = "home"; S.subj = null; S.sec = null; } render(); return; }
   if (a === "start") { startGame(b.getAttribute("data-game")); return; }
   if (a === "again") { startGame(S.g.id); return; }
@@ -1725,6 +1766,307 @@ registerGame(mcq({ id: "graphique", name: "Décris le graphique", desc: "Je trou
 })();
 
 
+/* ================= PHYSIQUE-CHIMIE · ONDES (cours + mini-jeux) ================= */
+var ONDES_COURS = [];
+
+/* Le cours se lit une étape à la fois : un écran = une idée. */
+function viewCours() {
+  var N = ONDES_COURS.length, i = Math.max(0, Math.min(S.cstep || 0, N - 1)), c = ONDES_COURS[i], last = i === N - 1;
+  var h = '<button class="btn ghost full" data-act="up">← Ondes</button>';
+  h += '<div class="meta"><span>Étape ' + (i + 1) + " sur " + N + '</span><div class="prog sm" aria-hidden="true">';
+  for (var j = 0; j < N; j++) h += '<i class="' + (j === i ? "cur" : j < i ? "ok" : "") + '"></i>';
+  h += "</div></div>";
+  /* Espace insécable avant ? ! : ; et autour des guillemets : un signe ne reste jamais seul au bout d’une ligne. */
+  var nb = function (t) { return t.replace(/ ([?!:;»])/g, "\u00a0$1").replace(/« /g, "«\u00a0"); };
+  h += '<article class="co" style="border-color:' + c.k + '"><h2 class="co-h" style="background:' + c.k + '">' + nb(esc(c.t)) + '</h2><div class="co-b">' + c.h.replace(/>([^<]+)</g, function (m, t) { return ">" + nb(t) + "<"; }) + "</div></article>";
+  h += listenBtn(c.say);
+  h += '<div class="cnav"><button class="btn ghost" data-act="cprev"' + (i === 0 ? " disabled" : "") + ">← Avant</button>" + (last ? "" : '<button class="btn" data-act="cnext">Suite →</button>') + "</div>";
+  if (last) h += '<button class="btn full" data-act="sec" data-s="ondes-jeux">Jouer aux mini-jeux</button><button class="btn ghost full" data-act="cfirst">Revoir le cours depuis le début</button>';
+  return h;
+}
+
+(function () {
+  /* ---------- petits outils d’écriture ---------- */
+  function kw(t) { return '<span class="kw">' + t + "</span>"; }
+  function tk(c, t) { return '<span class="tk tk-' + c + '">' + t + "</span>"; }
+  function fx(a, w) { return '<div class="fx"><span>' + a + "</span><small>" + w + "</small></div>"; }
+  function li(items) { return '<ul class="co-ul"><li>' + items.join("</li><li>") + "</li></ul>"; }
+  var LM = "λ<sub>max</sub>", F = tk("f", "f"), T = tk("T", "T"), LA = tk("l", "λ"), V = tk("v", "v");
+  var CK = { dec: "var(--dec)", exp: "var(--exp)", comp: "var(--comp)", just: "var(--just)", ded: "var(--ded)" };
+
+  /* Une onde dessinée : en fonction du temps (période T) ou de la distance (longueur d’onde λ). */
+  function waveSVG(kind) {
+    var W = 320, H = 150, xa = 20, xb = 296, y0 = 90, A = 32, per = 2, n = 160, pts = [], i;
+    for (i = 0; i <= n; i++) pts.push((xa + (xb - xa) * i / n).toFixed(1) + "," + (y0 - A * Math.sin(2 * Math.PI * per * i / n)).toFixed(1));
+    var pw = (xb - xa) / per, c1 = xa + pw / 4, c2 = c1 + pw, ay = 30, py = y0 - A;
+    var col = kind === "t" ? "var(--comp)" : "var(--ded)", sym = kind === "t" ? "T" : "λ", axl = kind === "t" ? "temps (s)" : "distance (m)";
+    var lab = kind === "t" ? "Onde dessinée en fonction du temps. La période T est la durée entre deux sommets qui se suivent." : "Onde dessinée en fonction de la distance. La longueur d’onde λ est la distance entre deux sommets qui se suivent.";
+    var s = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + lab + '">';
+    s += '<line class="axis" x1="' + xa + '" y1="' + y0 + '" x2="' + (xb + 6) + '" y2="' + y0 + '"/>';
+    s += '<polyline class="ser s0" points="' + pts.join(" ") + '"/>';
+    [c1, c2].forEach(function (cx) {
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="' + py + '" r="5" fill="' + col + '"/><line class="mark" x1="' + cx.toFixed(1) + '" y1="' + (py - 7) + '" x2="' + cx.toFixed(1) + '" y2="' + (ay + 4) + '"/>';
+    });
+    s += '<path d="M' + c1.toFixed(1) + " " + ay + "H" + c2.toFixed(1) + "M" + (c1 + 8).toFixed(1) + " " + (ay - 6) + "L" + c1.toFixed(1) + " " + ay + "L" + (c1 + 8).toFixed(1) + " " + (ay + 6) + "M" + (c2 - 8).toFixed(1) + " " + (ay - 6) + "L" + c2.toFixed(1) + " " + ay + "L" + (c2 - 8).toFixed(1) + " " + (ay + 6) + '" fill="none" stroke="' + col + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    s += '<text class="big" x="' + ((c1 + c2) / 2).toFixed(1) + '" y="' + (ay - 10) + '" text-anchor="middle" style="fill:' + col + '">' + sym + "</text>";
+    s += '<text x="' + xb + '" y="' + (H - 10) + '" text-anchor="end">' + axl + "</text></svg>";
+    return s;
+  }
+
+  /* Le spectre : une ligne par couleur, avec le nom écrit (la couleur ne porte jamais seule l’information). */
+  var SPEC = [
+    ["Ultraviolet", "moins de 400 nm", "var(--line)", "var(--fg)"],
+    ["Violet", "400 à 450 nm", "#6d28d9", "#fff"], ["Bleu", "450 à 500 nm", "#1d4ed8", "#fff"], ["Vert", "500 à 570 nm", "#15803d", "#fff"],
+    ["Jaune", "570 à 590 nm", "#facc15", "#1f2937"], ["Orange", "590 à 620 nm", "#fb923c", "#1f2937"], ["Rouge", "620 à 800 nm", "#b91c1c", "#fff"],
+    ["Infrarouge", "plus de 800 nm", "var(--line)", "var(--fg)"]
+  ];
+  function specRows() {
+    return '<div class="co-spec"><p class="co-lbl">↓ longueur d’onde petite</p>' + SPEC.map(function (r) {
+      return '<div class="sp"><span class="sp-c" style="background:' + r[2] + ";color:" + r[3] + '">' + r[0] + '</span><span class="sp-r">' + r[1] + (r[0] === "Ultraviolet" || r[0] === "Infrarouge" ? " (invisible)" : "") + "</span></div>";
+    }).join("") + '<p class="co-lbl">↑ longueur d’onde grande</p></div>';
+  }
+
+  ONDES_COURS.push(
+    { t: "Une onde, c’est quoi ?", k: CK.dec,
+      say: "Une onde est la propagation au cours du temps d’une perturbation produisant sur son passage une variation réversible des propriétés physiques locales du milieu. Elle se déplace avec une vitesse déterminée qui dépend des caractéristiques du milieu de propagation. En clair : une onde, c’est un signal qui voyage. Comme la ola dans un stade : chaque personne reste à sa place, mais la vague avance.",
+      h: '<p class="co-lbl">La définition</p><div class="co-def"><p>Une onde est ' + kw("la propagation") + "<br>au cours du temps<br>d’une " + kw("perturbation") + "<br>produisant sur son passage<br>une variation " + kw("réversible") + "<br>des propriétés physiques locales<br>du milieu.</p><p>Elle se déplace avec une " + kw("vitesse") + " déterminée<br>qui dépend des caractéristiques<br>du " + kw("milieu de propagation") + ".</p></div>" +
+        '<p class="co-tip"><b>En clair :</b> une onde, c’est un signal qui voyage. Comme la ola dans un stade : chaque personne reste à sa place, mais la vague avance.</p>' +
+        '<p class="co-lbl">Les mots difficiles</p>' + li([kw("Perturbation") + " : un petit changement, comme un choc ou une secousse.", kw("Propagation") + " : se déplacer de proche en proche.", kw("Milieu") + " : ce que l’onde traverse (air, eau, corde…).", kw("Réversible") + " : le milieu revient comme avant, après le passage de l’onde."]) },
+
+    { t: "Les 3 types d’ondes", k: CK.exp,
+      say: "Il existe trois types d’ondes. Les ondes mécaniques ont besoin de matière : par exemple le son et les vagues. Les ondes électromagnétiques n’ont pas besoin de matière : par exemple la lumière. Les ondes gravitationnelles n’ont pas besoin de matière non plus : ce sont des déformations de l’espace-temps.",
+      h: "<p>Il existe " + kw("3 types") + " d’ondes. Pour les reconnaître, je me demande : " + kw("faut-il de la matière ?") + "</p>" +
+        '<div class="ty" style="border-color:var(--dec)"><b>1. Les ondes mécaniques</b><span>Il faut de la matière. Exemples : le son, les vagues.</span></div>' +
+        '<div class="ty" style="border-color:var(--exp)"><b>2. Les ondes électromagnétiques</b><span>Pas besoin de matière : elles passent dans le vide. Exemple : la lumière.</span></div>' +
+        '<div class="ty" style="border-color:var(--just)"><b>3. Les ondes gravitationnelles</b><span>Pas besoin de matière. Elles déforment l’espace-temps.</span></div>' },
+
+    { t: "Les ondes mécaniques", k: CK.dec,
+      say: "Les ondes mécaniques se propagent à travers une matière physique dont la substance se déforme. Les forces de restauration inversent alors la déformation. Par exemple, les ondes sonores se propagent via des molécules d’air qui entrent en collision avec leurs voisines. Quand les molécules se heurtent, elles rebondissent aussi l’une contre l’autre. Cela empêche les molécules de continuer à se déplacer dans la direction de l’onde. Sans matière, pas d’onde mécanique.",
+      h: "<p>Elles se propagent à travers une " + kw("matière physique") + " (l’air, l’eau, une corde…).</p><p>La matière " + kw("se déforme") + ". Puis des " + kw("forces de restauration") + " (des forces qui remettent en place) inversent la déformation.</p>" +
+        '<p class="co-lbl">Exemple : le son dans l’air</p>' + li(["1. Les molécules d’air entrent en collision avec leurs voisines.", "2. Quand elles se heurtent, elles rebondissent les unes contre les autres.", "3. Elles ne continuent donc pas à avancer dans la direction de l’onde.", "4. Seule la perturbation avance, de molécule en molécule."]) +
+        '<p class="co-tip"><b>À retenir :</b> sans matière, pas d’onde mécanique. Dans le vide, on n’entend aucun son.</p>' },
+
+    { t: "Les ondes électromagnétiques", k: CK.exp,
+      say: "Les ondes électromagnétiques n’ont pas besoin de support physique. Elles consistent en des oscillations périodiques de champs électriques et magnétiques, générés à l’origine par des particules chargées. Elles peuvent donc voyager à travers le vide. Par exemple, les ondes lumineuses.",
+      h: "<p>Elles n’ont " + kw("pas besoin de support physique") + ".</p><p>Ce sont des " + kw("oscillations périodiques") + " de champs électriques et magnétiques.</p><p>Ces champs sont générés à l’origine par des " + kw("particules chargées") + ".</p><p>Elles peuvent donc " + kw("voyager dans le vide") + ".</p>" +
+        '<p class="co-tip"><b>Exemple : la lumière.</b> La lumière du Soleil traverse le vide de l’espace pour arriver jusqu’à nous. Autres exemples : les ondes radio, les infrarouges, les ultraviolets.</p>' +
+        '<p class="co-lbl">Les mots difficiles</p>' + li([kw("Oscillation") + " : un va-et-vient qui se répète.", kw("Champ") + " : une zone de l’espace où s’exerce une force électrique ou magnétique.", kw("Particule chargée") + " : par exemple un électron."]) },
+
+    { t: "Les ondes gravitationnelles", k: CK.just,
+      say: "Les ondes gravitationnelles n’ont pas non plus besoin de support. Ce sont des déformations de la géométrie de l’espace-temps qui se propagent. Exemple : quand deux trous noirs fusionnent, ils font trembler l’espace-temps. Près d’un trou noir, la gravité augmente et le temps se dilate. Pour la culture : ce type d’onde n’est pas au programme de première.",
+      h: "<p>Elles n’ont " + kw("pas non plus besoin de support") + ".</p><p>Ce sont des " + kw("déformations de la géométrie de l’espace-temps") + " qui se propagent.</p>" +
+        '<p class="co-tip"><b>Exemple :</b> quand deux trous noirs fusionnent, ils font trembler l’espace-temps. L’onde gravitationnelle part dans tout l’univers.</p>' +
+        "<p>Bon à savoir : près d’un trou noir, la gravité augmente et le temps se dilate (il s’écoule plus lentement).</p>" +
+        '<p class="co-lbl">Espace-temps : l’espace et le temps vus ensemble. Pour la culture : ce type d’onde n’est pas au programme de première.</p>' },
+
+    { t: "La périodicité", k: CK.comp,
+      say: "Un phénomène est périodique quand il se répète à l’identique, à intervalles de temps réguliers. La période, notée T, est la durée d’un seul motif, d’un cycle complet. T se mesure en secondes. Exemple : un balancier fait un aller-retour en 2 secondes. Sa période est T égale 2 secondes.",
+      h: "<p>Un phénomène est " + kw("périodique") + " quand il " + kw("se répète à l’identique") + ", à des intervalles de temps " + kw("réguliers") + ".</p>" +
+        '<p class="co-lbl">Exemples</p>' + li(["Le balancier d’une horloge.", "Les coups de rame d’un rameur.", "Le courant de la prise (le secteur)."]) +
+        "<p>La " + kw("période") + " " + T + " est la " + kw("durée d’un seul motif") + " (un cycle complet).</p>" +
+        waveSVG("t") + fx(T + " en secondes (s)", "T se mesure avec un chronomètre.") +
+        '<p class="co-tip"><b>Exemple :</b> un balancier fait un aller-retour en 2 secondes. Sa période est T = 2 s.</p>' },
+
+    { t: "La fréquence", k: CK.dec,
+      say: "La fréquence est le nombre de fois qu’un phénomène périodique se répète en une seconde. Formule : f égale 1 divisé par T. f est en hertz, T est en secondes. Un hertz, c’est une répétition par seconde. Exemple : le courant de la prise a une période de 0,02 seconde. Donc sa fréquence est 1 divisé par 0,02, soit 50 hertz. Dans l’autre sens : T égale 1 divisé par f.",
+      h: "<p>La " + kw("fréquence") + " est le " + kw("nombre de fois") + " qu’un phénomène périodique se répète " + kw("en 1 seconde") + ".</p>" +
+        fx(F + " = 1 ÷ " + T, "Je lis : f égale 1 divisé par T.") +
+        li([F + " : la fréquence, en " + kw("hertz (Hz)"), T + " : la période, en " + kw("secondes (s)"), "1 Hz = 1 répétition par seconde."]) +
+        '<p class="co-lbl">Exemples</p>' + li(["Le courant de la prise : T = 0,02 s. Donc f = 1 ÷ 0,02 = " + kw("50 Hz") + ".", "Le diapason « la » : f = 440 Hz. Il vibre 440 fois par seconde."]) +
+        '<p class="co-tip"><b>Dans l’autre sens :</b> T = 1 ÷ f. Plus la période est petite, plus la fréquence est grande.</p>' },
+
+    { t: "La longueur d’onde", k: CK.ded,
+      say: "La longueur d’onde, notée lambda, est la distance entre deux crêtes qui se suivent, à un instant donné. Elle se mesure en mètres. Pour la lumière, on utilise le nanomètre : un nanomètre, c’est un milliardième de mètre. Formule : lambda égale v fois T, ou lambda égale v divisé par f. Exemple : le son dans l’air va à 340 mètres par seconde. Avec une fréquence de 440 hertz, lambda égale 340 divisé par 440, soit environ 0,77 mètre. La lumière dans le vide va à environ 300 000 kilomètres par seconde.",
+      h: "<p>La " + kw("longueur d’onde") + ", notée " + LA + " (lambda), est la " + kw("distance entre deux crêtes") + " qui se suivent, à un instant donné.</p>" + waveSVG("x") +
+        "<p>Unité : le " + kw("mètre (m)") + ". Pour la lumière, on utilise le " + kw("nanomètre (nm)") + " : 1 nm est un milliardième de mètre.</p>" +
+        fx(LA + " = " + V + " × " + T + "<br>" + LA + " = " + V + " ÷ " + F, "Je lis : lambda égale v fois T, ou v divisé par f.") +
+        li([V + " : la vitesse de l’onde, en m/s", T + " : la période, en s", F + " : la fréquence, en Hz"]) +
+        '<p class="co-lbl">Exemple : le son dans l’air</p><p>v = 340 m/s et f = 440 Hz.<br>λ = 340 ÷ 440 ≈ ' + kw("0,77 m") + ".</p>" +
+        '<p class="co-tip"><b>La lumière dans le vide</b> va à la vitesse c ≈ 300 000 km/s (soit 3,00 × 10<sup>8</sup> m/s).</p>' +
+        "<p>Une onde périodique se répète dans le " + kw("temps") + " (période T) et dans l’" + kw("espace") + " (longueur d’onde λ).</p>" },
+
+    { t: "Le spectre visible", k: CK.just,
+      say: "Le spectre visible est l’ensemble des ondes lumineuses que notre œil peut voir. Il va de 400 à 800 nanomètres environ. Chaque couleur a sa longueur d’onde. Du plus court au plus long : violet, bleu, vert, jaune, orange, rouge. Le violet a la plus petite longueur d’onde, le rouge la plus grande. Avant le violet, il y a l’ultraviolet, invisible. Après le rouge, il y a l’infrarouge, invisible aussi.",
+      h: "<p>Le " + kw("spectre visible") + " est l’ensemble des ondes lumineuses que notre œil peut voir. Il va de " + kw("400 nm à 800 nm") + " environ.</p><p>Chaque couleur a sa longueur d’onde.</p>" + specRows() +
+        '<p class="co-tip">Du plus court au plus long : ' + kw("Violet, Bleu, Vert, Jaune, Orange, Rouge") + ". Le violet a la plus petite λ, le rouge la plus grande.</p>" +
+        "<p>Avant le violet : l’" + kw("ultraviolet") + " (invisible). Après le rouge : l’" + kw("infrarouge") + " (invisible).</p>" +
+        '<p class="co-lbl">Selon les livres, on trouve aussi 380 à 780 nm. Ce sont des valeurs approchées.</p>' },
+
+    { t: "La loi de Wien", k: CK.comp,
+      say: "Un objet chaud émet un rayonnement. La loi de Wien dit : plus l’objet est chaud, plus la longueur d’onde où il émet le plus, lambda max, est petite. Formule : lambda max égale b divisé par T. Attention : ici T est une température en kelvins, pas une période. Pour passer des degrés Celsius aux kelvins, on ajoute 273. Exemple : 37 degrés font 310 kelvins. Le Soleil émet surtout vers 500 nanomètres, dans le visible. Le corps humain émet surtout des infrarouges, invisibles et sans danger.",
+      h: "<p>Un objet chaud émet un rayonnement. La " + kw("loi de Wien") + " dit : plus l’objet est " + kw("chaud") + ", plus la longueur d’onde où il émet le plus (" + LM + ") est " + kw("petite") + ".</p>" +
+        fx(LM + " = b ÷ T", "b ≈ 2,9 × 10<sup>−3</sup> m·K (une constante).<br>T en kelvins (K).") +
+        '<p class="co-warn"><b>Attention :</b> ici T est une <b>température</b>, pas une période !</p>' +
+        "<p>Des °C aux kelvins : " + kw("T (K) = température (°C) + 273") + ". Exemple : 37 °C → 310 K.</p>" +
+        '<div class="ty" style="border-color:var(--comp)"><b>Le Soleil</b><span>T ≈ 5 800 K → ' + LM + " ≈ 500 nm : dans le visible.</span></div>" +
+        '<div class="ty" style="border-color:var(--comp)"><b>Le corps humain</b><span>37 °C ≈ 310 K → ' + LM + " ≈ 9 µm (9 000 nm) : dans l’infrarouge.</span></div>" +
+        '<p class="co-tip"><b>À retenir :</b> le corps humain émet des infrarouges. Ils sont invisibles à l’œil nu et sans danger. Les détecteurs et les caméras thermiques les repèrent.</p>' },
+
+    { t: "À retenir", k: CK.exp,
+      say: "À retenir. Une onde est la propagation d’une perturbation. Il y a trois types d’ondes : mécaniques, électromagnétiques, gravitationnelles. La période T se mesure en secondes. La fréquence f se mesure en hertz : f égale 1 divisé par T. La longueur d’onde : lambda égale v fois T, ou v divisé par f. Le visible va de 400 à 800 nanomètres, du violet au rouge. Loi de Wien : plus un objet est chaud, plus lambda max est petite.",
+      h: li([kw("Onde") + " : propagation d’une perturbation. 3 types : mécanique, électromagnétique, gravitationnelle.", kw("Période") + " " + T + " en secondes. " + kw("Fréquence") + " " + F + " en hertz : " + F + " = 1 ÷ " + T + ".", kw("Longueur d’onde") + " : " + LA + " = " + V + " × " + T + " (ou " + LA + " = " + V + " ÷ " + F + "), en mètres.", kw("Visible") + " : 400 à 800 nm, du violet au rouge.", kw("Wien") + " : plus un objet est chaud, plus " + LM + " est petite."]) +
+        '<p class="co-tip">Tu as tout lu : place aux mini-jeux !</p>' }
+  );
+
+  /* ---------- Mini-jeux ---------- */
+  var SEC = "ondes-jeux";
+  function mk(def) { def.sec = SEC; registerGame(mcq(def)); }
+  function Q3(s, a, w1, w2, clue) { return Q(s, [a, w1, w2], a, clue); }
+  function QVF(s, ok, clue) { return Q(s, ["Vrai", "Faux"], ok ? "Vrai" : "Faux", clue); }
+  var TY = ["Mécanique", "Électromagnétique", "Gravitationnelle"];
+
+  /* 1 · Quel type d’onde ? */
+  mk({ id: "ond-types", name: "Quel type d’onde ?", desc: "Mécanique, électromagnétique ou gravitationnelle.", n: 5, fixed: true, label: "Quel type d’onde ?",
+    pool: [
+      Q("Le son qui se propage dans l’air.", TY, "Mécanique", "Il faut de la matière : les molécules d’air se heurtent."),
+      Q("Les vagues à la surface de l’eau.", TY, "Mécanique", "L’eau se déforme, puis revient : c’est une onde mécanique."),
+      Q("La lumière du Soleil.", TY, "Électromagnétique", "Elle n’a pas besoin de matière et passe dans le vide."),
+      Q("Les ondes radio.", TY, "Électromagnétique", "Ce sont des champs électriques et magnétiques qui oscillent."),
+      Q("Les rayons infrarouges émis par le corps humain.", TY, "Électromagnétique", "Les infrarouges sont des ondes électromagnétiques, invisibles."),
+      Q("Les ultraviolets du Soleil.", TY, "Électromagnétique", "Les ultraviolets sont des ondes électromagnétiques, invisibles."),
+      Q("Deux trous noirs qui fusionnent font trembler l’espace-temps.", TY, "Gravitationnelle", "Une déformation de l’espace-temps qui se propage."),
+      Q("Une secousse qui parcourt une corde.", TY, "Mécanique", "La corde est une matière qui se déforme."),
+      Q("Une onde faite de champs électriques et magnétiques qui oscillent.", TY, "Électromagnétique", "C’est la définition des ondes électromagnétiques."),
+      Q("Le son d’un diapason.", TY, "Mécanique", "Le son est toujours une onde mécanique."),
+      Q("Une onde qui a besoin de matière pour avancer.", TY, "Mécanique", "Seules les ondes mécaniques ont besoin de matière."),
+      Q("Une onde qui déforme la géométrie de l’espace-temps.", TY, "Gravitationnelle", "C’est la définition des ondes gravitationnelles.")
+    ] });
+
+  /* 2 · Les mots des ondes */
+  mk({ id: "ond-mots", name: "Les mots des ondes", desc: "Je trouve le sens des mots difficiles.", n: 5, label: "Que veut dire ce mot ?",
+    pool: [
+      Q3("Que veut dire « période » ?", "La durée d’un motif qui se répète", "Le nombre de répétitions par seconde", "La distance entre deux crêtes", "La période T se mesure en secondes."),
+      Q3("Que veut dire « fréquence » ?", "Le nombre de répétitions par seconde", "La durée d’un motif qui se répète", "La distance entre deux crêtes", "La fréquence f se mesure en hertz."),
+      Q3("Que veut dire « longueur d’onde » ?", "La distance entre deux crêtes qui se suivent", "La durée d’un motif qui se répète", "Le nombre de répétitions par seconde", "On la note λ et on la mesure en mètres."),
+      Q3("Que veut dire « perturbation » ?", "Un petit changement, comme un choc ou une secousse", "Le milieu que l’onde traverse", "Un retour à l’état de départ", "C’est ce qui se propage dans une onde."),
+      Q3("Que veut dire « milieu » ?", "Ce que l’onde traverse (air, eau, corde…)", "Un petit changement local", "Le nombre de répétitions par seconde", "La vitesse de l’onde dépend du milieu."),
+      Q3("Que veut dire « réversible » ?", "Qui revient à l’état de départ", "Qui change pour toujours", "Qui se répète chaque seconde", "Après l’onde, le milieu revient comme avant."),
+      Q3("Le hertz (Hz) est l’unité de…", "la fréquence", "la période", "la longueur d’onde", "1 Hz = 1 répétition par seconde."),
+      Q3("La seconde (s) est l’unité de…", "la période", "la fréquence", "la longueur d’onde", "La période T se mesure en secondes."),
+      Q3("Le nanomètre (nm) est…", "un milliardième de mètre", "un millième de mètre", "un millionième de mètre", "On l’utilise pour la longueur d’onde de la lumière."),
+      Q3("Que veut dire « spectre visible » ?", "Les couleurs que l’œil voit, du violet au rouge", "Les rayonnements plus longs que le rouge", "Les rayonnements plus courts que le violet", "Il va de 400 nm à 800 nm environ."),
+      Q3("Que veut dire « infrarouge » ?", "Un rayonnement invisible, plus long que le rouge", "Un rayonnement invisible, plus court que le violet", "La couleur rouge très foncée", "Il est au-delà du rouge, vers 800 nm et plus."),
+      Q3("Que veut dire « ultraviolet » ?", "Un rayonnement invisible, plus court que le violet", "Un rayonnement invisible, plus long que le rouge", "La couleur violette très foncée", "Il est avant le violet, sous 400 nm.")
+    ] });
+
+  /* 3 · Vrai ou faux */
+  mk({ id: "ond-vf", name: "Ondes : vrai ou faux ?", desc: "Je réponds vite, puis je lis l’explication.", n: 6, duo: true, fixed: true, label: "Vrai ou faux ?",
+    pool: [
+      QVF("Une onde transporte de l’énergie sans transporter de matière.", true, "Les molécules vont et viennent autour de leur place : seule la perturbation avance."),
+      QVF("Le son peut se propager dans le vide.", false, "Le son est une onde mécanique : il lui faut de la matière."),
+      QVF("La lumière peut se propager dans le vide.", true, "C’est une onde électromagnétique : pas besoin de matière."),
+      QVF("Les ondes gravitationnelles ont besoin d’un support matériel.", false, "Elles déforment l’espace-temps, sans support."),
+      QVF("La vitesse d’une onde dépend du milieu.", true, "Le son n’avance pas à la même vitesse dans l’air et dans l’eau."),
+      QVF("Réversible veut dire que le milieu reste changé pour toujours.", false, "Réversible : le milieu revient à son état de départ."),
+      QVF("La fréquence se mesure en hertz.", true, "1 Hz = 1 répétition par seconde."),
+      QVF("La période se mesure en hertz.", false, "La période se mesure en secondes."),
+      QVF("Si la période est grande, la fréquence est petite.", true, "f = 1 ÷ T : quand T grandit, f diminue."),
+      QVF("La longueur d’onde est la distance entre deux crêtes qui se suivent.", true, "On la note λ et on la mesure en mètres."),
+      QVF("La lumière visible va de 400 nm à 800 nm environ.", true, "Du violet (400 nm) au rouge (800 nm)."),
+      QVF("Les ultraviolets ont une longueur d’onde plus grande que le rouge.", false, "Les ultraviolets sont avant le violet : leur longueur d’onde est plus petite."),
+      QVF("Plus un objet est chaud, plus λmax est petite.", true, "C’est la loi de Wien."),
+      QVF("Le corps humain émet des infrarouges.", true, "Ils sont invisibles à l’œil nu et sans danger."),
+      QVF("Les infrarouges sont visibles à l’œil nu.", false, "Ils sont au-delà du rouge : invisibles.")
+    ] });
+
+  /* 4 · La bonne formule */
+  mk({ id: "ond-formule", name: "La bonne formule", desc: "Je choisis la formule ou l’unité qui convient.", n: 5, label: "Quelle est la bonne réponse ?",
+    pool: [
+      Q3("Je connais la période T. Je veux la fréquence f.", "f = 1 ÷ T", "f = T", "f = T × 2", "On divise 1 par la période."),
+      Q3("Je connais la fréquence f. Je veux la période T.", "T = 1 ÷ f", "T = f", "T = f × 2", "On divise 1 par la fréquence."),
+      Q3("Je connais la vitesse v et la période T. Je veux λ.", "λ = v × T", "λ = v ÷ T", "λ = T ÷ v", "La longueur d’onde est la distance parcourue pendant une période : v × T."),
+      Q3("Je connais la vitesse v et la fréquence f. Je veux λ.", "λ = v ÷ f", "λ = v × f", "λ = f ÷ v", "Comme T = 1 ÷ f, on a λ = v ÷ f."),
+      Q3("Quelle est l’unité de la fréquence ?", "le hertz (Hz)", "la seconde (s)", "le mètre (m)", "1 Hz = 1 répétition par seconde."),
+      Q3("Quelle est l’unité de la période ?", "la seconde (s)", "le hertz (Hz)", "le kelvin (K)", "La période est une durée."),
+      Q3("Quelle est l’unité de la longueur d’onde du son ?", "le mètre (m)", "le hertz (Hz)", "la seconde (s)", "C’est une distance. Pour la lumière, on utilise le nanomètre."),
+      Q3("Loi de Wien (T est une température en K) : λmax = ?", "λmax = b ÷ T", "λmax = b × T", "λmax = T ÷ b", "Plus T est grande, plus λmax est petite : on divise."),
+      Q3("Je connais la température θ en °C. Je veux T en kelvins.", "T = θ + 273", "T = θ − 273", "T = θ × 273", "On ajoute 273 : 37 °C font 310 K.")
+    ] });
+
+  /* 5 · Petits calculs */
+  mk({ id: "ond-calculs", name: "Petits calculs", desc: "Des calculs courts, avec des nombres simples.", n: 5, label: "Petit calcul (calculatrice permise)",
+    pool: [
+      Q3("T = 0,5 s. Quelle est la fréquence ?", "2 Hz", "0,5 Hz", "5 Hz", "f = 1 ÷ 0,5 = 2 Hz."),
+      Q3("T = 0,1 s. Quelle est la fréquence ?", "10 Hz", "1 Hz", "0,1 Hz", "f = 1 ÷ 0,1 = 10 Hz."),
+      Q3("T = 0,02 s (le courant de la prise). Quelle est la fréquence ?", "50 Hz", "20 Hz", "0,02 Hz", "f = 1 ÷ 0,02 = 50 Hz."),
+      Q3("T = 2 s. Quelle est la fréquence ?", "0,5 Hz", "2 Hz", "4 Hz", "f = 1 ÷ 2 = 0,5 Hz."),
+      Q3("f = 4 Hz. Quelle est la période ?", "0,25 s", "4 s", "2 s", "T = 1 ÷ 4 = 0,25 s."),
+      Q3("f = 10 Hz. Quelle est la période ?", "0,1 s", "10 s", "1 s", "T = 1 ÷ 10 = 0,1 s."),
+      Q3("f = 100 Hz. Quelle est la période ?", "0,01 s", "100 s", "0,1 s", "T = 1 ÷ 100 = 0,01 s."),
+      Q3("Une onde va à v = 10 m/s. Sa période est T = 2 s. Quelle est λ ?", "20 m", "5 m", "12 m", "λ = v × T = 10 × 2 = 20 m."),
+      Q3("Un son va à v = 340 m/s. Sa fréquence est f = 340 Hz. Quelle est λ ?", "1 m", "340 m", "115 600 m", "λ = v ÷ f = 340 ÷ 340 = 1 m."),
+      Q3("27 °C, c’est combien en kelvins ?", "300 K", "246 K", "27 K", "T = 27 + 273 = 300 K."),
+      Q3("37 °C, c’est combien en kelvins ?", "310 K", "236 K", "37 K", "T = 37 + 273 = 310 K."),
+      Q3("0 °C, c’est combien en kelvins ?", "273 K", "0 K", "−273 K", "T = 0 + 273 = 273 K.")
+    ] });
+
+  /* 6 · Les couleurs du spectre */
+  var COUL = ["Violet", "Bleu", "Vert", "Jaune", "Orange", "Rouge"];
+  function C3(s, a, w1, w2, clue) { return Q3(s, a, w1, w2, clue); }
+  mk({ id: "ond-couleurs", name: "Les couleurs du spectre", desc: "Je relie une longueur d’onde à une couleur.", n: 5, label: "Le spectre visible",
+    pool: [
+      C3("Quelle couleur a une longueur d’onde de 650 nm ?", "Rouge", "Vert", "Violet", "Rouge : 620 à 800 nm."),
+      C3("Quelle couleur a une longueur d’onde de 420 nm ?", "Violet", "Jaune", "Rouge", "Violet : 400 à 450 nm."),
+      C3("Quelle couleur a une longueur d’onde de 530 nm ?", "Vert", "Bleu", "Orange", "Vert : 500 à 570 nm."),
+      C3("Quelle couleur a une longueur d’onde de 580 nm ?", "Jaune", "Rouge", "Violet", "Jaune : 570 à 590 nm."),
+      C3("Quelle couleur a une longueur d’onde de 600 nm ?", "Orange", "Bleu", "Vert", "Orange : 590 à 620 nm."),
+      C3("Quelle couleur a une longueur d’onde de 480 nm ?", "Bleu", "Jaune", "Rouge", "Bleu : 450 à 500 nm."),
+      C3("Quelle couleur a la plus petite longueur d’onde ?", "Violet", "Vert", "Rouge", "Le violet est au début du spectre visible (400 nm)."),
+      C3("Quelle couleur a la plus grande longueur d’onde ?", "Rouge", "Vert", "Violet", "Le rouge est à la fin du spectre visible (800 nm)."),
+      C3("Une onde de 300 nm est…", "ultraviolette (invisible)", "visible (bleue)", "infrarouge (invisible)", "Moins de 400 nm : c’est de l’ultraviolet."),
+      C3("Une onde de 1 000 nm est…", "infrarouge (invisible)", "visible (rouge)", "ultraviolette (invisible)", "Plus de 800 nm : c’est de l’infrarouge."),
+      C3("Juste après le rouge, avec une longueur d’onde plus grande, on trouve…", "l’infrarouge", "l’ultraviolet", "le violet", "Après le rouge : infrarouge, invisible."),
+      C3("Juste avant le violet, avec une longueur d’onde plus petite, on trouve…", "l’ultraviolet", "l’infrarouge", "le rouge", "Avant le violet : ultraviolet, invisible."),
+      C3("Le spectre visible va de…", "400 nm à 800 nm", "100 nm à 400 nm", "800 nm à 1 mm", "Du violet (400 nm) au rouge (800 nm) environ.")
+    ] });
+
+  /* 7 · Dans l’ordre (même mécanique que « Le trajet du message ») */
+  var ORD = [
+    { s: "Range les couleurs de la plus petite longueur d’onde à la plus grande.", p: COUL.slice() },
+    { s: "Range les couleurs de la plus petite fréquence à la plus grande.", p: COUL.slice().reverse() },
+    { s: "Range ces trois domaines de la plus petite longueur d’onde à la plus grande.", p: ["Ultraviolet", "Lumière visible", "Infrarouge"] }
+  ];
+  registerGame({
+    id: "ond-ordre", name: "Dans l’ordre", desc: "Je remets les couleurs et les domaines dans l’ordre.", n: 3, pool: ORD, sec: SEC,
+    reset: function (it, E) { return { done: false, built: [], mist: 0, pool: E.shuffle(it.p.map(function (t, i) { return { t: t, i: i }; })) }; },
+    view: function (it, q, E) {
+      var h = E.head(), total = it.p.length, full = q.built.length === total, cl = E.V.decrire.c;
+      h += '<div class="panel"><p class="label">Consigne</p><p class="task">' + E.esc(it.s) + "</p>" + E.listen(it.s) + "</div>";
+      h += '<p class="label">Touche dans l’ordre, en commençant par le plus petit</p><div class="build' + (full ? " full" : "") + '">';
+      q.built.forEach(function (i) { h += '<span class="piece ' + cl + '">' + (q.built.indexOf(i) + 1) + ". " + E.esc(it.p[i]) + "</span>"; });
+      h += "</div>";
+      if (!full) {
+        h += '<div class="pool">';
+        q.pool.forEach(function (p) { h += '<button data-act="pickO" data-i="' + p.i + '"' + (q.built.indexOf(p.i) > -1 ? " disabled" : "") + ">" + E.esc(p.t) + "</button>"; });
+        h += '</div><p class="msg" id="msg">Commence par le plus petit.</p>';
+      } else h += '<div class="fb"><b>' + (q.mist === 0 ? "Réussi du premier coup." : "Bien rangé.") + "</b><p>" + E.esc(it.p.join(" → ")) + "</p></div>" + E.nextBtn();
+      return h;
+    },
+    act: function (a, b, it, q, E) {
+      if (a !== "pickO" || q.done) return;
+      var idx = +b.getAttribute("data-i");
+      if (idx === q.built.length) { q.built.push(idx); if (q.built.length === it.p.length) E.finish(q.mist === 0); E.render(); }
+      else { q.mist++; b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); var m = document.getElementById("msg"); if (m) m.textContent = "Pas celui-là. Quel est le suivant ?"; }
+    },
+    missed: function (it, E) { return "<span>" + E.esc(it.s) + "</span><span>" + E.esc(it.p.join(" → ")) + "</span>"; }
+  });
+
+  /* 8 · Loi de Wien */
+  mk({ id: "ond-wien", name: "Loi de Wien : chaud ou froid ?", desc: "Je relie la température à la longueur d’onde.", n: 5, label: "Loi de Wien",
+    pool: [
+      Q3("Un objet devient plus chaud. Sa longueur d’onde λmax…", "diminue (plus petite)", "augmente (plus grande)", "ne change pas", "Plus c’est chaud, plus λmax est petite."),
+      Q3("Un objet devient plus froid. Sa longueur d’onde λmax…", "augmente (plus grande)", "diminue (plus petite)", "ne change pas", "Plus c’est froid, plus λmax est grande."),
+      Q3("Le Soleil est très chaud (environ 5 800 K). Son pic d’émission est vers…", "500 nm : dans le visible", "9 000 nm : dans l’infrarouge", "50 nm : dans l’ultraviolet", "λmax = b ÷ T ≈ 500 nm."),
+      Q3("Le corps humain (37 °C) émet surtout…", "des infrarouges", "de la lumière visible", "des ultraviolets", "37 °C ≈ 310 K, donc λmax ≈ 9 µm : infrarouge."),
+      Q3("Les infrarouges émis par le corps humain sont…", "invisibles à l’œil nu et sans danger", "visibles dans le noir et dangereux", "visibles et sans danger", "On ne les voit pas, mais des détecteurs les repèrent."),
+      Q3("Dans la loi de Wien, T est…", "une température en kelvins", "une période en secondes", "une fréquence en hertz", "Attention : ce T n’est pas la période !"),
+      Q3("Une caméra thermique détecte…", "les infrarouges émis par les corps chauds", "les ultraviolets du Soleil", "les sons très graves", "Un corps chaud émet des infrarouges."),
+      Q3("Un objet à 310 K et un objet à 5 800 K. Lequel a la plus petite λmax ?", "celui à 5 800 K", "celui à 310 K", "les deux pareil", "Le plus chaud a la plus petite λmax."),
+      Q3("λmax = b ÷ T. Si la température T double, λmax…", "est divisée par 2", "est multipliée par 2", "ne change pas", "On divise par un nombre 2 fois plus grand."),
+      Q3("37 °C, c’est… en kelvins.", "310 K", "236 K", "37 K", "T = 37 + 273 = 310 K.")
+    ] });
+})();
+
 /* ===== AJOUTER UN JEU : insérer un nouveau registerGame({...}) juste au-dessus de cette ligne =====
    Jeu à questions : { id, name, desc, n, pool, prep?, reset(it,E), view(it,q,E), act(a,btn,it,q,E), missed(it,E) }
      view renvoie du HTML ; les boutons portent data-act="..." ; act appelle E.finish(ok) puis E.render().
@@ -1747,5 +2089,4 @@ track(opVisit());
 initNet(); loadReg();
 </script>
 
-</body>
-</html>
+</body></html>
